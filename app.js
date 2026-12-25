@@ -3,7 +3,7 @@
    State/UT directory cross-check: india.gov.in State / UT directory.
    Individual fact sheets are an educational starter and should be source-checked
    before formal publication; links point users to official government resources. */
-const GEOJSON_URL = "https://cdn.jsdelivr.net/gh/udit-001/india-maps-data@2884453/geojson/india.geojson";
+const GEOJSON_URL = "https://cdn.jsdelivr.net/gh/udit-001/india-maps-data@main/geojson/india.geojson";
 
 const regions = [
  {name:"Andhra Pradesh",type:"State",capital:"Amaravati",languages:"Telugu",known:"Coastline, temples and classical arts",places:["Tirupati","Visakhapatnam","Araku Valley"],food:"Pulihora, gongura pachadi and spicy coastal dishes.",intro:"A southeastern state known for its long Bay of Bengal coastline, historic temples, fertile river deltas and Telugu culture.",official:"https://www.ap.gov.in/"},
