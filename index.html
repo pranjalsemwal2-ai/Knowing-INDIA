@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f28c28">
+  <title>Knowing India — Interactive India Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Knowing India home">
+      <span class="brand-mark"><span>KI</span></span>
+      <span><strong>KNOWING INDIA</strong><small>THE INDIA EXPLORER</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#explore">Explore India</a>
+      <a href="#discover">Discover</a>
+      <a href="#about">About</a>
+    </nav>
+    <button id="globalBtn" class="global-button" type="button" title="Planned for a future version"><span>◎</span> Global Explorer <em>SOON</em></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ONE COUNTRY · COUNTLESS STORIES</div>
+        <h1>Every state has<br>a <span>story to tell.</span></h1>
+        <p>Explore India's incredible diversity — from its landscapes and heritage to the flavours, festivals and places that make every state unique.</p>
+        <a class="hero-cta" href="#explore">Start exploring <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun-disc"></div><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="art-label label-top">28 STATES</div><div class="art-label label-bottom">8 UNION TERRITORIES</div>
+        <div class="art-center">भारत<br><small>DISCOVER INDIA</small></div>
+        <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span><span class="art-star star-three">✳</span>
+      </div>
+    </section>
+
+    <section id="explore" class="explore-section">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE INTERACTIVE ATLAS</div><h2>Explore the map</h2></div>
+        <p>Select any state or union territory<br class="desktop-only"> to begin your journey.</p>
+      </div>
+      <div class="explorer-layout">
+        <div class="map-panel">
+          <div class="map-toolbar">
+            <div class="map-title"><span class="live-dot"></span> INDIA <span class="map-title-muted">/ STATE MAP</span></div>
+            <button id="resetMap" class="reset-button" type="button">↺ Reset view</button>
+          </div>
+          <div id="map" role="application" aria-label="Interactive map of India">
+            <div class="map-loading"><span class="spinner"></span><strong>Preparing the atlas…</strong><small>Loading state boundaries</small></div>
+          </div>
+          <div class="map-legend"><span><i class="legend-dot selected-dot"></i> Selected</span><span><i class="legend-dot"></i> Select a region</span><span class="map-credit">Map data: Open-source GeoJSON</span></div>
+        </div>
+        <aside class="state-panel" aria-live="polite">
+          <div class="panel-topline"><span>STATE / UT PROFILE</span><span id="stateCode">IN — 001</span></div>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">⌖</div><h3>Your journey starts here.</h3><p>Choose a region on the map, or search for a state below to uncover its story.</p>
+            <div class="quick-tip"><span>✦</span><div><strong>Explorer tip</strong><small>Hover over a region to see its name. Click to open the full profile.</small></div></div>
+          </div>
+          <div id="stateProfile" class="state-profile hidden">
+            <div id="stateTag" class="state-tag">STATE PROFILE</div>
+            <h2 id="stateName">Uttarakhand</h2>
+            <p id="stateIntro" class="state-intro"></p>
+            <div class="profile-facts">
+              <div class="fact"><span class="fact-icon">⌂</span><div><small>CAPITAL</small><strong id="stateCapital">—</strong></div></div>
+              <div class="fact"><span class="fact-icon">文</span><div><small>LANGUAGE(S)</small><strong id="stateLanguages">—</strong></div></div>
+              <div class="fact"><span class="fact-icon">✧</span><div><small>KNOWN FOR</small><strong id="stateKnownFor">—</strong></div></div>
+            </div>
+            <div class="profile-section"><div class="mini-heading">PLACES TO DISCOVER <span>✦</span></div><div id="statePlaces" class="chip-list"></div></div>
+            <div class="profile-section"><div class="mini-heading">LOCAL FLAVOURS <span>✦</span></div><p id="stateFood" class="food-copy"></p></div>
+            <div class="profile-footer"><span>Explore more about this region</span><a id="officialLink" href="https://www.india.gov.in/" target="_blank" rel="noopener">Official resources ↗</a></div>
+          </div>
+          <div class="panel-bottom"><span class="tiny-tricolor"><i></i><i></i><i></i></span> MADE FOR THE CURIOUS</div>
+        </aside>
+      </div>
+      <div class="search-row">
+        <div class="search-label"><span class="search-symbol">⌕</span><div><strong>Know where you want to go?</strong><small>Search by state or union territory</small></div></div>
+        <div class="search-control"><input id="stateSearch" type="search" placeholder="Try “Rajasthan” or “Kerala”…" autocomplete="off" aria-label="Search states"><button id="searchBtn" type="button">Find region <span>→</span></button><div id="searchSuggestions" class="suggestions hidden"></div></div>
+      </div>
+    </section>
+
+    <section id="discover" class="discover-section">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE INSPIRATION</div><h2>India, in many moods.</h2></div>
+        <p>Pick a path. Find a place.<br class="desktop-only"> Let curiosity lead.</p>
+      </div>
+      <div class="discover-grid">
+        <button class="discover-card card-heritage" data-search="Uttar Pradesh"><span class="card-index">01 / HERITAGE</span><span class="card-icon">⌂</span><strong>Echoes of history</strong><small>Ancient cities, timeless monuments and stories that shaped a civilisation.</small><span class="card-link">Explore Uttar Pradesh ↗</span></button>
+        <button class="discover-card card-nature" data-search="Uttarakhand"><span class="card-index">02 / NATURE</span><span class="card-icon">♧</span><strong>Into the wild</strong><small>Mountain trails, forest sanctuaries, rivers and extraordinary landscapes.</small><span class="card-link">Explore Uttarakhand ↗</span></button>
+        <button class="discover-card card-culture" data-search="Rajasthan"><span class="card-index">03 / CULTURE</span><span class="card-icon">✺</span><strong>Colour & celebration</strong><small>Living traditions, vibrant crafts, festivals and unforgettable flavours.</small><span class="card-link">Explore Rajasthan ↗</span></button>
+      </div>
+    </section>
+
+    <section id="about" class="about-strip">
+      <div class="about-symbol">KI</div><div><div class="eyebrow">ABOUT KNOWING INDIA</div><h2>Built to make India easier to explore.</h2><p>Knowing India is an educational project that brings state-wise information together in one interactive place. More regions, deeper data and a global map are planned for future versions.</p></div>
+      <div class="about-stats"><div><strong>28</strong><span>STATES</span></div><div><strong>08</strong><span>UNION TERRITORIES</span></div></div>
+    </section>
+  </main>
+  <footer><a class="footer-brand" href="#">KNOWING INDIA</a><span>Explore with curiosity. Respect every story.</span><span>Student project · Version 1.2</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
